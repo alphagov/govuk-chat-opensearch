@@ -37,7 +37,7 @@ If there's a repository registered, you can use that to create/restore snapshots
 <details>
 <summary>Register a repository</summary>
 
-:alert: **You'll need to give your AWS role permission to manage snapshots** :alert:
+🚨 **You'll need to give your AWS role permission to manage snapshots** 🚨
 
 1. In the OpenSearch dashboard, go to Settings > Security > Roles and click on the "manage_snapshots" role
 1. Click "Mapped users" > "Manage mapping"
