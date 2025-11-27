@@ -5,9 +5,6 @@ These scripts allow you to capture, restore and delete snapshots of an OpenSearc
 > [!TIP]
 > You can run the scripts using `uv run <script>` or `python <script>`. Using `uv` will install the required dependencies and run the script.
 
-> [!NOTE]
-> You'll need to [set your AWS credentials](#setting-aws-credentials) before running this.
-
 ## Overview of snapshot management
 
 An OpenSearch instance needs to be configured with a snapshot repository before snapshots can be captured/applied.
@@ -24,11 +21,11 @@ Copy `.env.example` to `.env` and fill in the required environment variables.
 
 If the OpenSearch instance is already registered with a repository, you can skip these steps.
 
+> [!NOTE]
+> You'll need to [set your AWS credentials](#setting-aws-credentials) before running any of these steps..
+
 <details>
 <summary>Check if a repository is already registered</summary>
-
-> [!NOTE]
-> You'll need to [set your AWS credentials](#setting-aws-credentials) before running this.
 
 ```sh
 python repository.py list
@@ -40,14 +37,11 @@ If there's a repository registered, you can use that to create/restore snapshots
 <details>
 <summary>Register a repository</summary>
 
-> [!NOTE]
-> You'll need to [set your AWS credentials](#setting-aws-credentials) before running this.
+:alert: **You'll need to give your AWS role permission to manage snapshots** :alert:
 
-> [!NOTE]
-> You'll need to give your AWS role permission to manage snapshots.
-> In the OpenSearch dashboard, go to Settings > Security > Roles and click on the "manage_snapshots" role
-> Click "Mapped users" > "Manage mapping"
-> In the "Backend roles" input field, enter your AWS IAM Role ID (e.g. "arn:aws:iam::430354129336:role/{name}-fulladmin")
+1. In the OpenSearch dashboard, go to Settings > Security > Roles and click on the "manage_snapshots" role
+1. Click "Mapped users" > "Manage mapping"
+1. In the "Backend roles" input field, enter your AWS IAM Role ID (e.g. "arn:aws:iam::430354129336:role/{name}-fulladmin")
 
 To register a repository, run the following script:
 
@@ -64,9 +58,6 @@ python repository.py create <s3_bucket_name> <repository_name> --read-only
 
 <details>
 <summary>Delete a repository</summary>
-
-> [!NOTE]
-> You'll need to [set your AWS credentials](#setting-aws-credentials) before running this.
 
 To delete a repository, run the following script:
 
