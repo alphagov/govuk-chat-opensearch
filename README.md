@@ -1,9 +1,12 @@
 # OpenSearch Snapshot Manager
 
-These scripts allow you to capture, restore and delete snapshots of an OpenSearch index.
+These scripts allow you to capture, restore and delete snapshots of an OpenSearch cluster.
 
 > [!TIP]
 > You can run the scripts using `uv run <script>` or `python <script>`. Using `uv` will install the required dependencies and run the script.
+
+> [!NOTE]
+> You'll need to [set your AWS credentials](#setting-aws-credentials) before running this.
 
 ## Overview of snapshot management
 
@@ -91,7 +94,7 @@ Note that you need to specify the index name here rather than the snapshot captu
 If you omit the index name, the script will list all indices in the cluster and you can choose one to capture.
 
 ```sh
-python snapshot.py capture <snapshot_name> [<index_name>]
+python snapshot.py capture <snapshot_name> <index_name>
 ```
 
 ### Restore
