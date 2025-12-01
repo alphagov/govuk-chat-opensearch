@@ -43,7 +43,6 @@ def request_error(response, message):
     print(f"{response.status_code} - {response.text}")
     exit(1)
 
-
 def repository_names():
     response = get_request("/_snapshot")
 
@@ -131,27 +130,26 @@ def delete(repository_name, snapshot_name):
 
 def list_snapshots():
     print("")
-    snapshots = []
-
     for repository in repository_names():
-        snapshots.extend(get_snapshots_for_repository(repository))
+        print(f"=========== Repository: {repository} ===========\n")
 
-    snapshots.sort(key=lambda snapshot: snapshot["start_time"])
+        snapshots = get_snapshots_for_repository(repository)
+        snapshots.sort(key=lambda snapshot: snapshot["start_time"])
 
-    for snapshot in snapshots:
-        created_at = snapshot["start_time"]
-        created_date, created_time = created_at.split("T")
-        created_time = created_time.split(".")[0]
+        for snapshot in snapshots:
+            created_at = snapshot["start_time"]
+            created_date, created_time = created_at.split("T")
+            created_time = created_time.split(".")[0]
 
-        # We don't care about hidden indices
-        useful_indices = [index for index in snapshot["indices"] if not index.startswith(".")]
+            # We don't care about hidden indices
+            useful_indices = [index for index in snapshot["indices"] if not index.startswith(".")]
 
-        print(f"Name: {snapshot["snapshot"]}")
-        print(f"\tCreated: {created_date} {created_time}")
-        print(f"\tRepository: {snapshot['repository']}")
-        print(f"\tIndices: {', '.join(sorted(useful_indices))}")
-        print(f"\tState: {snapshot['state']}")
-        print("")
+            print(f"Name: {snapshot["snapshot"]}")
+            print(f"\tCreated: {created_date} {created_time}")
+            print(f"\tRepository: {snapshot['repository']}")
+            print(f"\tIndices: {', '.join(sorted(useful_indices))}")
+            print(f"\tState: {snapshot['state']}")
+            print("")
 
 def list_indices():
     response = get_request("/_cat/indices?format=json")
