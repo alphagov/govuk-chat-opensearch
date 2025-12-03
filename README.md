@@ -22,6 +22,8 @@ eval $(gds aws govuk-integration-developer -e --art 8h)
 aws secretsmanager get-secret-value --secret-id "govuk/govuk-chat/opensearch-test"  --query SecretString --output text | jq -r "{username: .username, password: .password}"
 ```
 
+Finally, run `uv sync` to install the dependencies.
+
 ### Frozen instance indices
 
 The frozen instance has been initialised with 2 indices you can query:
