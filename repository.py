@@ -1,12 +1,3 @@
-# /// script
-# requires-python = ">=3.13"
-# dependencies = [
-#     "boto3",
-#     "requests",
-#     "requests-aws4auth",
-# ]
-# ///
-
 import sys
 import boto3
 import requests

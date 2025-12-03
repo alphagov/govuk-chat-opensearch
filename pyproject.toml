@@ -1,0 +1,11 @@
+[project]
+name = "govuk-chat-opensearch-snapshot-manager"
+version = "0.1.0"
+description = "Scripts for managing snapshots in OpenSearch"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "boto3>=1.42.1",
+    "requests>=2.32.5",
+    "requests-aws4auth>=1.3.1",
+]

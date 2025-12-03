@@ -1,10 +1,3 @@
-# /// script
-# requires-python = ">=3.13"
-# dependencies = [
-#     "requests",
-# ]
-# ///
-
 import requests
 import os
 import sys
