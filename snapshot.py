@@ -78,6 +78,15 @@ def restore(repository_name, snapshot_name, index_name_from, index_name_to):
     if response.status_code != 200:
         request_error(response, f"\nError restoring snapshot")
 
+    # OpenSearch will never assign a replica to the same node as the primary shard.
+    # We only have 1 node in the frozen cluster, so there's no additional node to
+    # assign a replica to. This is fine for the test environment, but it means the
+    # index will always appear as yellow health.
+    # If we set the index replica count to 0, then it'll go green.
+    response = put_request(f"/{index_name_to}/_settings", json={"index.number_of_replicas": 0})
+    if response.status_code != 200:
+        request_error(response, f"\nError setting replica count to 0")
+
     print(f"\nRestored snapshot '{snapshot_name}' to index '{index_name_to}'")
     print(f"This will take a while to restore the index.")
     print(f"Run this script with `list-indices` to see progress and wait for the health of '{index_name_to}' to go from 'yellow' to 'green'.")
