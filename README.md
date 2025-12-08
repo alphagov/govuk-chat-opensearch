@@ -12,14 +12,12 @@ The OpenSearch instance can have multiple indices, so you can restore as many sn
 
 Copy `.env.example` to `.env` and fill in the required environment variables with the values below.
 
-The URL for the OpenSearch instance for working with frozen snapshots is [https://search-govuk-chat-frozen-snapshots-kljcb42el2ghcq5f6ybjkjkkje.eu-west-1.es.amazonaws.com](https://search-govuk-chat-frozen-snapshots-kljcb42el2ghcq5f6ybjkjkkje.eu-west-1.es.amazonaws.com).
-
 The credentials are stored in AWS Secrets Manager; you can get them with the following two commands:
 
 ```sh
-eval $(gds aws govuk-integration-developer -e --art 8h)
+eval $(gds aws govuk-test-developer -e --art 8h)
 
-aws secretsmanager get-secret-value --secret-id "govuk/govuk-chat/opensearch-test"  --query SecretString --output text | jq -r "{username: .username, password: .password}"
+aws secretsmanager get-secret-value --secret-id "govuk/govuk-chat/opensearch-frozen-instance-credentials"  --query SecretString --output text | jq -r "{url: .url, username: .username, password: .password}"
 ```
 
 Finally, run `uv sync` to install the dependencies.
