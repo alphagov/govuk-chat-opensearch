@@ -8,6 +8,12 @@ A snapshot is a copy of an existing index, stored in an S3 bucket. After a snaps
 
 The OpenSearch instance can have multiple indices, so you can restore as many snapshots as you like and run them all simultaneously. You can then evaluate different snapshots by simply changing the name of the index you're querying.
 
+### Glossary
+
+- **Index** - Our searchable data structure in OpenSearch (i.e. think "our live database")
+- **Snapshot** - A backup copy of the index frozen in time
+- **Repository** - Where we store these backups (S3 bucket)
+
 ## Setup
 
 Copy `.env.example` to `.env` and fill in the required environment variables with the values below.
@@ -55,12 +61,17 @@ Captures a snapshot of an OpenSearch index and saves it to the repository.
 
 Note that you need to specify the index name here rather than the snapshot capturing all indices in the cluster. This is so we have more control over capturing and restoring snapshots because one snapshot will contain one index, so it's easier to restore a snapshot into a cluster with some existing indices.
 
+> [!IMPORTANT]
+> To make it easier to identify snapshots, use the following naming convention for the snapshot name. This will help in identifying snapshots when you're restoring them.
+> Use the following format: `{index_name_being_captured}-{yyyy-mm-dd}-{hhss}`
+> e.g. `govuk_chat_chunked_content-2025-01-01-1200`
+
+
 ```sh
 uv run snapshot.py capture <snapshot_name> <index_name>
 ```
 
-* `snapshot_name`: you can call your snapshot whatever you want, but don't use spaces in the name. Try to give it a meaningful name, but a date is probably fine.
-* `index_name`: you need to specify the index you're snapshotting. You can find the name of all the current indices in the cluster by running `uv run snapshot.py list-indices`.
+* `index_name`: you need to specify the index you're taking a snapshot of. You can find the name of all the current indices in the cluster by running `uv run snapshot.py list-indices`.
 
 
 ### Restore

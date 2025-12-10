@@ -2,17 +2,21 @@
 
 Below outlines an example workflow of how you might use snapshots for testing.
 
-Imagine a scenario where you might want to do some evaluation against the current state of the production OpenSearch index, for which a snapshot is automatically created every night.
+Imagine a scenario where you might want to do some evaluation against the current state of the production OpenSearch index (i.e. current live GOV.UK content), for which a snapshot is automatically created every night.
 
-## 1. Restore the snapshot to the test environment cluster
+## 1. Restore the production snapshot to the test environment instance
 
-Find the snapshot from the production cluster (it’ll be the one from the `govuk-production` repository):
+Find the snapshot from the production cluster (it'll be the one from the `govuk-production` repository):
 
 ```sh
 uv run snapshot.py list
 ```
 
-Restore the snapshot into the frozen snapshot cluster, specifying a new index called `yesterdays_production_index`:
+Note the snapshot name and the index name it contains, let's say it's called "govuk_chat_chunked_content_default".
+
+Restore the snapshot into the frozen instance, specifying a new index called `yesterdays_production_index`.
+
+Note that we're restoring a snapshot from the `govuk-production` repository here, as we're making a copy of the GOV.UK production index into our test OpenSearch instance.
 
 ```sh
 uv run snapshot.py restore govuk-production "2025-11-2701:12:02-chat-opensearch" govuk_chat_chunked_content_default yesterdays_production_index
