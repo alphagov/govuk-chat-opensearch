@@ -123,14 +123,15 @@ See [the example workflow docs](./docs/example_workflows.md) for an example of h
 
 ## Using the frozen OpenSearch instance in the GOV.UK Chat Rails app
 
-To use this instance in GOV.UK Chat Rails app, you need to first configure the environment variables in the `.env` file in the `govuk-chat` repo.
+To use this instance in GOV.UK Chat Rails app, you need to configure the environment variables in the `.env` file in the `govuk-chat` repo.
 
-Set the following environment variables to the same values in the `.env` file when you configured this project (see [setup](#setup) for more details):
+First, you'll need to establish the name of the index you're going to use - `uv run snapshot.py list-indices` will show you the names of the indices in the cluster.
 
+Then, set the following environment variables to the same values in the `.env` file when you configured this project (see [setup](#setup) for more details):
+
+* `OPENSEARCH_INDEX`
 * `OPENSEARCH_URL`
 * `OPENSEARCH_USERNAME`
 * `OPENSEARCH_PASSWORD`
-
-You'll then need to set the index name in the `opensearch.yml` config file [here](https://github.com/alphagov/govuk-chat/blob/0dd82fd9b105fb2dd035a6cc7b7172329c97e2a9/config/opensearch.yml#L2). (`uv run snapshot.py list-indices` will show you the names of the indices in the cluster.)
 
 Make sure you restart the GOV.UK Chat Rails app for these changes to take effect.
